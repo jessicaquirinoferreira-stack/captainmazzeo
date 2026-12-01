@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "A journalistic news article published or drafted in Capitan Mazzeo.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 4, "maxLength": 220 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 220, "pattern": "^[a-z0-9-]+$" },
+        "subtitle": { "type": "string", "maxLength": 400 },
+        "excerpt": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 60000 },
+        "coverImage": { "type": "string", "maxLength": 1000 },
+        "coverCaption": { "type": "string", "maxLength": 300 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categorySlug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorRole": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "featured": { "type": "boolean" },
+        "isBreaking": { "type": "boolean" },
+        "readingTime": { "type": "number" },
+        "views": { "type": "number" },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "facebookPostId": { "type": "string", "maxLength": 128 },
+        "instagramMediaId": { "type": "string", "maxLength": 128 },
+        "socialSyncedAt": { "type": "string", "maxLength": 64 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "subtitle",
+        "excerpt",
+        "content",
+        "categoryId",
+        "categoryName",
+        "categorySlug",
+        "authorId",
+        "authorName",
+        "status",
+        "featured",
+        "isBreaking",
+        "readingTime",
+        "views",
+        "publishedAt",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Editorial section category such as Política, Economia, Mundo, etc.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "order", "createdAt", "updatedAt"]
+    },
+    "Author": {
+      "title": "Author",
+      "description": "Public editorial journalist profile (no PII stored).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 500 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "beat": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "bio", "initials", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global portal configuration managed by administrators.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "editionLabel": { "type": "string", "maxLength": 80 },
+        "breakingTickerEnabled": { "type": "boolean" },
+        "newsletterEnabled": { "type": "boolean" },
+        "footerAbout": { "type": "string", "maxLength": 500 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "whatsappUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "siteName",
+        "tagline",
+        "editionLabel",
+        "breakingTickerEnabled",
+        "newsletterEnabled",
+        "footerAbout",
+        "contactEmail",
+        "updatedAt"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "PII-protected newsletter subscription record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 160, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "source": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "source", "createdAt"]
+    },
+    "SocialConnection": {
+      "title": "SocialConnection",
+      "description": "Non-secret metadata for connected Meta social accounts (tokens remain server-side).",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "enum": ["facebook", "instagram"] },
+        "connected": { "type": "boolean" },
+        "accountId": { "type": "string", "maxLength": 128 },
+        "accountName": { "type": "string", "maxLength": 160 },
+        "username": { "type": "string", "maxLength": 120 },
+        "connectedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["platform", "connected", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized portal administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Public reader comment or reply on an article with like/dislike counts.",
+      "type": "object",
+      "properties": {
+        "articleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "content": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "likes": { "type": "number" },
+        "dislikes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "articleId",
+        "parentId",
+        "authorName",
+        "content",
+        "likes",
+        "dislikes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "News articles collection. Publicly readable when status == 'published'; full CRUD for verified admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "News categories collection. Publicly readable; admin-only writes."
+    },
+    "/authors/{authorId}": {
+      "schema": { "$ref": "#/entities/Author" },
+      "description": "Journalist/author public profiles. Publicly readable; admin-only writes."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global portal settings. Publicly readable; admin-only writes."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscriber emails (PII). Public create only; read/list/delete strictly admin-only."
+    },
+    "/social_connections/{platform}": {
+      "schema": { "$ref": "#/entities/SocialConnection" },
+      "description": "Connected Meta account metadata (never stores tokens). Strictly admin-only."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role registry. Strictly owner or admin read, admin-only write."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Public article comments and replies. Public read and bounded create/reaction updates; admin-only delete."
+    }
+  }
+}

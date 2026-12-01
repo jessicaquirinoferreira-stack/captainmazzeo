@@ -1,0 +1,6 @@
+{
+  "name": "Capitan Mazzeo",
+  "description": "Portal de notícias independente e jornalismo editorial de alto padrão: Política, Economia, Mundo, Brasil, Esportes, Tecnologia, Cultura e Opinião.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
